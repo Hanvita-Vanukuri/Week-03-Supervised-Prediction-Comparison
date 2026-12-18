@@ -1,0 +1,31 @@
+{
+  "regression_validation_mae": {
+    "dummy_mean": 13.626435338345866,
+    "linear": 2.876295632079517,
+    "polynomial_degree_2": 3.081030457794844
+  },
+  "selected_regressor": "linear",
+  "regression_test_mae": 1.9412071093780014,
+  "regression_test_rmse": 2.3439565123737696,
+  "regression_test_r2": 0.9817775344357825,
+  "classification_validation_macro_f1": {
+    "logistic_regression": 0.9926570048309179,
+    "knn_k5": 0.9647759103641457,
+    "svm_rbf": 0.9864912280701755
+  },
+  "selected_classifier": "logistic_regression",
+  "classification_test_accuracy": 0.9722222222222222,
+  "classification_test_macro_f1": 0.9709618874773139,
+  "regression_split_sizes": {
+    "development": 96,
+    "test": 24
+  },
+  "classification_split_sizes": {
+    "development": 142,
+    "test": 36
+  },
+  "controlled_variation": {
+    "polynomial_degree_3_validation_mae": 3.8072310518115144,
+    "knn_k3_validation_macro_f1": 0.9543213377161418
+  }
+}

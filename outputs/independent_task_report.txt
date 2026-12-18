@@ -1,0 +1,45 @@
+WEEK 3 — INDEPENDENT SUPERVISED PREDICTION COMPARISON
+==========================================================
+
+REGRESSION — FICTIONAL STORE DELIVERY TIME
+Features: ['distance_km', 'item_count', 'traffic_index', 'weather_delay_min']
+Target: delivery_time_min (numeric minutes)
+Rows: 120 total; 96 development; 24 held-out test
+5-fold development validation MAE (lower is better):
+  dummy_mean: 13.626
+  linear: 2.876
+  polynomial_degree_2: 3.081
+Selected using development validation only: linear
+Held-out MAE: 1.941 minutes
+Held-out RMSE: 2.344 minutes
+Held-out R2: 0.982
+Held-out prediction shape: (24,)
+Controlled variation — polynomial degree 3 validation MAE: 3.807 (degree 2 validation MAE: 3.081); test data was not used for this comparison.
+
+CLASSIFICATION — BUILT-IN WINE DATASET
+Features: 13 numeric wine measurements
+Target: wine class label (one of 3 categories)
+Rows: 178 total; 142 development; 36 held-out test
+5-fold development validation macro-F1 (higher is better):
+  logistic_regression: 0.993
+  knn_k5: 0.965
+  svm_rbf: 0.986
+Selected using development validation only: logistic_regression
+Held-out accuracy: 0.972
+Held-out macro-F1: 0.971
+Held-out prediction shape: (36,)
+Held-out classification report:
+              precision    recall  f1-score   support
+
+     class_0       1.00      1.00      1.00        12
+     class_1       0.93      1.00      0.97        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+
+Controlled variation — KNN k=3 validation macro-F1: 0.954; KNN k=5 validation macro-F1: 0.965. Only development folds were used to compare k.
+Boundary check — one delivery row accepted with shape (1, 4).
+Boundary check — empty prediction batch: Correctly rejected empty input: Prediction input cannot be empty..
+Boundary check — wrong feature count: Correctly rejected wrong feature count: Expected a 2D batch with 4 features..
